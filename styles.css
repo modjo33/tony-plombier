@@ -343,6 +343,7 @@ p{
   color: rgba(255,255,255,0.85);
 }
 
+/* (ancien style .avis gardé, mais on ne l’utilise plus pour les top 3) */
 .avis{
   font-weight: 800;
   color: rgba(255,255,255,0.86);
@@ -353,6 +354,60 @@ p{
 .avis-score{
   font-weight: 900;
   color: rgba(255,255,255,0.9);
+}
+
+/* =========================
+   Avis - TOP 3 (mise en avant)
+========================= */
+.cards.avis-top .card{
+  grid-column: span 4; /* 3 cartes sur 12 colonnes */
+  min-height: unset;
+}
+
+.avis-card{
+  display:flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.avis-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.avis-name{
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+
+.avis-text{
+  margin: 0;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.65;
+}
+
+/* ⭐ étoiles bien visibles (or + glow) */
+.avis-stars,
+.stars{
+  color: #ffd34d;
+  text-shadow: 0 0 8px rgba(255, 211, 77, 0.35);
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.avis-meta{
+  margin: 0;
+  color: rgba(255,255,255,0.62);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 /* =========================
@@ -473,6 +528,7 @@ input::placeholder, textarea::placeholder{
 @media (max-width: 980px){
   .hero-grid{ grid-template-columns: 1fr; }
   .card{ grid-column: span 6; }
+  .cards.avis-top .card{ grid-column: span 6; } /* 2 avis par ligne */
 }
 
 @media (max-width: 720px){
@@ -505,6 +561,7 @@ input::placeholder, textarea::placeholder{
   }
 
   .card{ grid-column: span 12; }
+  .cards.avis-top .card{ grid-column: span 12; } /* 1 avis par ligne */
   .hero{ padding-top: 78px; }
 }
 
@@ -532,9 +589,9 @@ button.card.realisation {
 .modal{
   position: fixed;
   inset: 0;
-  display: none;               /* caché */
-  align-items: center;         /* centre vertical */
-  justify-content: center;     /* centre horizontal */
+  display: none;
+  align-items: center;
+  justify-content: center;
   background: rgba(0,0,0,0.65);
   backdrop-filter: blur(6px);
   padding: 18px;
@@ -542,7 +599,7 @@ button.card.realisation {
 }
 
 .modal.open{
-  display: flex;               /* flex pour centrer */
+  display: flex;
 }
 
 .modal-content{
@@ -560,14 +617,13 @@ button.card.realisation {
   gap: 12px;
 }
 
-/* l’image ne doit JAMAIS remplir tout l’écran */
 .modal-img{
   display: block;
   width: 100%;
   height: auto;
   max-width: 100%;
-  max-height: 55vh;            /* limite de hauteur */
-  object-fit: contain;          /* affiche toute l’image */
+  max-height: 55vh;
+  object-fit: contain;
   border-radius: calc(var(--radius) + 2px);
   border: 1px solid rgba(255,255,255,0.12);
 }
@@ -576,4 +632,62 @@ button.card.realisation {
   color: rgba(255,255,255,0.65);
   font-size: 0.95rem;
   margin: 0;
+}
+
+/* =========================
+   Avis - "voir plus" (déroulant)
+========================= */
+.review-head{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.reviews-more{
+  margin-top: 16px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.reviews-more > summary{
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(255,255,255,0.92);
+  list-style: none;
+}
+
+.reviews-more > summary::-webkit-details-marker{
+  display: none;
+}
+
+.reviews-more > summary::after{
+  content: "▾";
+  float: right;
+  opacity: 0.8;
+}
+
+.reviews-more[open] > summary::after{
+  content: "▴";
+}
+
+.reviews-list{
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.review{
+  padding: 14px;
+  border-radius: calc(var(--radius) - 6px);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+}
+
+.review p{
+  margin: 0 0 8px 0;
+  color: rgba(255,255,255,0.76);
 }
